@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso-950: #0F0A08;
+  --color-espresso-900: #140E0B;
+  --color-espresso-850: #1A120E;
+  --color-espresso-800: #221812;
+  --color-espresso-700: #2E2119;
+  --color-cream-50: #FAF6F0;
+  --color-cream-100: #F3ECE1;
+  --color-cream-200: #E5D9C7;
+  --color-oat-300: #C8BBA8;
+  --color-oat-400: #B0A08C;
+  --color-gold-300: #E8C991;
+  --color-gold-400: #D4AF72;
+  --color-gold-500: #B99255;
+  --color-gold-600: #936F3A;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-espresso-900);
+    color: var(--color-cream-100);
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-gold-400);
+  }
+}
+
+.gold-underline {
+  position: relative;
+}
+
+.gold-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold-400);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-underline:hover::after,
+.gold-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

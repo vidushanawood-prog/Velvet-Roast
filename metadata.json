@@ -1,0 +1,6 @@
+{
+  "name": "Velvet Roast",
+  "description": "Artisan small-batch coffee house and slow-pour roastery featuring signature espresso drinks, single-origin pours, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
